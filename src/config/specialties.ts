@@ -1,14 +1,16 @@
 // Each specialty maps to OpenStreetMap tag filters used in an Overpass query, and to Google
 // Places text searches: q is the search text, type an optional Places type results must have.
+import type { GoogleQuery, Specialty } from '../types'
+
 // See https://wiki.openstreetmap.org/wiki/Key:healthcare and Key:healthcare:speciality
-const spec = (id, label, osm, google, noun = label) => ({ id, label, osm, google, noun })
-const speciality = (s) => `["healthcare:speciality"~"${s}",i]`
-const q = (text, type) => ({ q: text, type })
+const spec = (id: string, label: string, osm: string[], google: GoogleQuery[], noun = label): Specialty => ({ id, label, osm, google, noun })
+const speciality = (s: string) => `["healthcare:speciality"~"${s}",i]`
+const q = (text: string, type?: string): GoogleQuery => (type ? { q: text, type } : { q: text })
 
 const ANY = spec('any', 'Any type of care', ['[amenity~"^(doctors|dentist|clinic|hospital)$"]', '[healthcare~"^(doctor|dentist|clinic|hospital|physiotherapist|psychotherapist|optometrist|counselling)$"]'],
   [q('GP surgery', 'doctor'), q('dentist', 'dentist'), q('medical clinic')], 'Practice')
 
-export const SPECIALTIES = [
+export const SPECIALTIES: Specialty[] = [
   ANY,
   spec('gp', 'GP / family doctor', ['[amenity=doctors]', '[healthcare=doctor]'], [q('GP surgery', 'doctor')], 'GP practice'),
   spec('dentist', 'Dentist', ['[amenity=dentist]', '[healthcare=dentist]'], [q('dentist', 'dentist')]),

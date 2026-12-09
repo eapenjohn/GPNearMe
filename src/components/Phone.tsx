@@ -1,15 +1,15 @@
-// Reception / admin phone for a clinic. Uses the listing's own number (OpenStreetMap phone or
-// contact:phone). With no number, links to the clinic's website or a search for its contact details.
-const first = (s) => s.split(/[;,]/)[0].trim()
-const tel = (s) => 'tel:' + first(s).replace(/[^\d+]/g, '')
+// Reception / admin phone for a clinic. Uses the listing's own number. With no number, links to
+// the clinic's website or a search for its contact details.
+import type { Place } from '../types'
+import { contactSearchUrl, firstPhone as first, tel } from '../utils/format'
 
-function contactSearchUrl(p) {
-  if (p.website) return p.website.startsWith('http') ? p.website : `https://${p.website}`
-  const town = p.address.split(', ')[1] || ''
-  return `https://duckduckgo.com/?q=${encodeURIComponent(`${p.name} ${town} phone number contact`)}`
+export interface PhoneProps {
+  place: Place
+  demo: boolean
+  label?: string
 }
 
-export default function Phone({ place, demo, label = 'Reception' }) {
+export default function Phone({ place, demo, label = 'Reception' }: PhoneProps) {
   if (!place.phone) {
     return (
       <a className="phone missing" href={contactSearchUrl(place)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>

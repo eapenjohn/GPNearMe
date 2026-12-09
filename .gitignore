@@ -25,3 +25,5 @@ dist-ssr
 
 # local secrets
 .env
+
+coverage
