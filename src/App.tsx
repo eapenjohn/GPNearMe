@@ -7,6 +7,8 @@ import { priceFor } from './services/pricing'
 import { useSavedSearch } from './hooks/useSavedSearch'
 import { usePlaceSearch } from './hooks/usePlaceSearch'
 import { useRatings } from './hooks/useRatings'
+import { useTheme } from './hooks/useTheme'
+import ThemePicker from './components/ThemePicker'
 import { sectorCounts, visiblePlaces } from './utils/results'
 import SearchForm from './components/SearchForm'
 import ResultsHeader from './components/ResultsHeader'
@@ -26,6 +28,7 @@ export default function App() {
   const { status, error, origin, places, demo, source, enriching, searchedWho, search } = usePlaceSearch()
   const { ratingOf, status: ratingsStatus } = useRatings(places, { sort, demo, radius })
 
+  const { theme, setTheme } = useTheme()
   const [sector, setSector] = useState<SectorFilter>('all')
   const [text, setText] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -50,9 +53,12 @@ export default function App() {
   return (
     <div className="app">
       <header className="top band">
-        <div className="intro">
-          <h1>Find a doctor near you</h1>
-          <p>Search NHS and private GPs, dentists, pharmacies and specialists by what they do and how far away they are.</p>
+        <div className="intro-row">
+          <div className="intro">
+            <h1>Find a doctor near you</h1>
+            <p>Search NHS and private GPs, dentists, pharmacies and specialists by what they do and how far away they are.</p>
+          </div>
+          <ThemePicker theme={theme} onChange={setTheme} />
         </div>
         <SearchForm
           specId={specId} onSpecId={form.setSpecId}

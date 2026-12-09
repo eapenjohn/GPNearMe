@@ -23,8 +23,24 @@ TYPE   Public Sans throughout, 4 sizes; LAYOUT list left, sticky ring right, sta
   --you: #e4572e;
   --focus: #ffb81c;
 }
+/* Themes: picked in the header, saved in localStorage. "system" (no data-theme) follows the OS. */
 :root[data-theme='light'] { color-scheme: light }
 :root[data-theme='dark'] { color-scheme: dark }
+:root[data-theme='warm'] {
+  color-scheme: light;
+  --bg: #fbf6ef; --ink: #2b2118; --muted: #6e5f50; --line: #e6d9c8; --card: #fffaf3; --tint: #f4ebdf;
+  --band: #7a3e2b; --band-ink: #fff6ec;
+  --nhs: #2f6f62; --private: #a2475e; --unknown: #8a7b6b; --you: #d9822b; --focus: #e0a526;
+}
+:root[data-theme='contrast'] {
+  color-scheme: dark;
+  --bg: #000000; --ink: #ffffff; --muted: #e6e6e6; --line: #ffffff; --card: #000000; --tint: #111111;
+  --band: #000000; --band-ink: #ffffff;
+  --nhs: #6cc4ff; --private: #ff8fd0; --unknown: #d0d0d0; --you: #ffcc00; --focus: #ffff00;
+}
+:root[data-theme='contrast'] .band.top { border-bottom: 2px solid #fff }
+:root[data-theme='contrast'] .card, :root[data-theme='contrast'] .doctors { border: 2px solid #fff }
+:root[data-theme='contrast'] a { text-decoration-thickness: 2px }
 * { box-sizing: border-box; min-width: 0 }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 'Public Sans', system-ui, sans-serif; overflow-x: clip }
 h1, h2, h3, p { margin: 0 }

@@ -9,6 +9,10 @@
 .field { display: grid; gap: 4px }
 .field span { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .field em { font-style: normal; font-weight: 400 }
+.theme-picker { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--band-ink) }
+.theme-picker select { height: 34px; padding: 0 8px; border-radius: 8px; border: 1.5px solid color-mix(in srgb, var(--band-ink) 40%, transparent); background: transparent; color: var(--band-ink) }
+.theme-picker option { color: initial; background: initial }
+.intro-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap }
 .docs { font-size: 15px; font-weight: 600; margin-bottom: 2px }
 .field input, .field select, .filters select, .namefilter {
   height: 46px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 16px; width: 100%;
