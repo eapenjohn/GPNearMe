@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap');
+
+/*
+VOICE  calm, clinical, trustworthy: a referral desk, not an advert
+IDEA   the distance ring a receptionist sketches: you in the middle, practices around you
+PICTURE an SVG radar with true bearing and distance, numbered pins matching the list
+COLOUR deep harbour blue band, white paper, NHS blue / plum private / coral for you
+TYPE   Public Sans throughout, 4 sizes; LAYOUT list left, sticky ring right, stacks under 860px
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f1419);
+  --ink: light-dark(#10202b, #e6edf2);
+  --muted: light-dark(#52606b, #9aa8b3);
+  --line: light-dark(#dde3e8, #26313a);
+  --card: light-dark(#ffffff, #151c22);
+  --band: light-dark(#0b3d5c, #0a2b40);
+  --band-ink: #f3f8fb;
+  --tint: light-dark(#f2f6f9, #121a21);
+  --nhs: light-dark(#1663c7, #5b9cf0);
+  --private: light-dark(#9b2c6f, #e07ab4);
+  --unknown: light-dark(#7a8691, #7f8b96);
+  --you: #e4572e;
+  --focus: #ffb81c;
+}
+:root[data-theme='light'] { color-scheme: light }
+:root[data-theme='dark'] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 'Public Sans', system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3, p { margin: 0 }
+a { color: var(--nhs) }
+button, input, select { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+.band { padding: clamp(24px, 4vw, 56px) max(5vw, 16px, calc((100% - 1240px) / 2)) }
