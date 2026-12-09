@@ -183,7 +183,7 @@ export function mergeOsm(google: Place[], osm: Place[]): Place[] {
       operator: best.operator,
       price: best.price,
       ods: best.ods,
-      doctors: best.doctors,
+      doctors: [...new Set([...g.doctors, ...best.doctors])],
       // OpenStreetMap's tags say more about NHS or private than a name does
       sector: best.sector === 'nhs' || best.sector === 'private' ? best.sector : g.sector,
       osmUrl: best.osmUrl,

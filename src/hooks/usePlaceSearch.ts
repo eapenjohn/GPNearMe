@@ -5,6 +5,7 @@ import { findPlaces } from '../services/osm'
 import { findPlacesGoogle, GoogleError, hasGoogleKey, mergeOsm } from '../services/google'
 import { demoOrigin, demoPlaces } from '../services/demo'
 import { matchesName } from '../utils/results'
+import { groupByClinic } from '../utils/clinics'
 
 export interface SearchParams {
   spec: Specialty
@@ -56,8 +57,12 @@ export function usePlaceSearch() {
         o = o || demoOrigin(fallbackQuery)
         list = demoPlaces(spec, o, radius)
       }
-      // Google's own text search already matched the name; other results are filtered here.
-      if (from === 'osm') list = list.filter((p) => matchesName(p, who))
+      // One card per clinic, with its doctors underneath. A name search then matches a clinic or
+      // one of its doctors. Google has already searched by name, so if nothing matches exactly its
+      // results are kept.
+      list = groupByClinic(list, spec.id)
+      const named = list.filter((p) => matchesName(p, who))
+      list = from === 'google' && !named.length ? list : named
       if (no !== searchNo.current) return
       setOrigin(o); setPlaces(list); setSearchedWho(who.trim()); setDemo(usedDemo); setSource(from); setStatus('done')
       if (from === 'google' && list.length) {

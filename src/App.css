@@ -96,7 +96,10 @@
 .namelink { all: unset; cursor: pointer; color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--nhs) 45%, transparent); text-underline-offset: 3px; text-decoration-thickness: 2px }
 .namelink:hover { color: var(--nhs); text-decoration-color: var(--nhs) }
 .namelink:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px }
-.docs { display: flex; flex-wrap: wrap; gap: 4px 14px }
+.docs { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; margin: 0 }
+.doctors { margin: 6px 0 4px; padding: 8px 10px; border-left: 3px solid var(--line); background: color-mix(in srgb, var(--line) 18%, transparent); border-radius: 0 8px 8px 0 }
+.doctors-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin: 0 0 4px }
+.doc-rating { font-size: 13px; font-weight: 400; opacity: .8 }
 
 .details { border: 0; padding: 0; margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(520px, 100%); max-width: 100%; background: var(--bg); color: var(--ink); box-shadow: -12px 0 40px rgb(0 0 0 / .25) }
 .details::backdrop { background: rgb(8 24 36 / .45) }

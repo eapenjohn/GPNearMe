@@ -43,7 +43,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Pick a type of care and a postcode' })).toBeInTheDocument()
   })
 
-  it('lists Google results, then merges OpenStreetMap NHS details', async () => {
+  it('lists Google results by clinic, then merges OpenStreetMap NHS details', async () => {
     google.hasGoogleKey.mockReturnValue(true)
     google.findPlacesGoogle.mockResolvedValue([loddon, chivers, berkshire])
     let resolveOsm!: (p: Place[]) => void
@@ -51,15 +51,18 @@ describe('App', () => {
     render(<App />)
     await searchFor()
 
-    expect(await screen.findByText('3 results')).toBeInTheDocument()
-    expect(cardNames()).toEqual(['The Loddon Vale Practice', 'Dr L Chivers - the Loddon Vale Practice', 'The Berkshire Clinic'])
+    expect(await screen.findByText('2 results')).toBeInTheDocument()
+    expect(cardNames()).toEqual(['The Loddon Vale Practice', 'The Berkshire Clinic'])
+    expect(screen.getByText('Doctor at this clinic')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Dr L Chivers' }).parentElement).toHaveTextContent('\u2605 3.0 (2)')
     expect(screen.getByText(/Adding NHS details/)).toBeInTheDocument()
     expect(screen.getByText(/Live data comes from Google Maps/)).toBeInTheDocument()
     expect(google.findPlacesGoogle).toHaveBeenCalledWith(expect.objectContaining({ id: 'gp' }), ORIGIN, 2, '')
 
-    resolveOsm([makePlace({ name: 'Loddon Vale Practice', lat: loddon.lat, lon: loddon.lon, ods: 'J81036', sector: 'nhs', osmUrl: 'osm/lv' })])
+    resolveOsm([makePlace({ name: 'Loddon Vale Practice', lat: loddon.lat, lon: loddon.lon, ods: 'J81036', sector: 'nhs', osmUrl: 'osm/lv', doctors: ['Dr A Osm'] })])
     await waitFor(() => expect(screen.queryByText(/Adding NHS details/)).toBeNull())
-    expect(screen.getByRole('button', { name: /^NHS 2/ })).toBeInTheDocument()
+    expect(screen.getByText('2 doctors at this clinic')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^NHS 1/ })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Map details' })).toHaveLength(1)
   })
 
@@ -69,7 +72,7 @@ describe('App', () => {
     osm.findPlaces.mockRejectedValue(new Error('busy'))
     render(<App />)
     await searchFor()
-    await screen.findByText('3 results')
+    await screen.findByText('2 results')
 
     await userEvent.selectOptions(screen.getByLabelText('Sort by'), 'rating')
     expect(cardNames()[0]).toBe('The Berkshire Clinic')
@@ -81,7 +84,7 @@ describe('App', () => {
     expect(cardNames()).toEqual(['The Berkshire Clinic'])
     await userEvent.click(screen.getByRole('button', { name: /^All/ }))
     await userEvent.type(screen.getByLabelText('Filter results'), 'chivers')
-    expect(cardNames()).toEqual(['Dr L Chivers - the Loddon Vale Practice'])
+    expect(cardNames()).toEqual(['The Loddon Vale Practice'])
     await userEvent.type(screen.getByLabelText('Filter results'), 'zzz')
     expect(screen.getByText(/No gp \/ family doctor found/)).toBeInTheDocument()
   })

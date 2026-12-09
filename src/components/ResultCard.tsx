@@ -41,9 +41,20 @@ export default function ResultCard({ place: p, index, selected, rating, sort, sp
           </p>
         )}
         {p.doctors.length > 0 && (
-          <p className="docs">
-            {p.doctors.map((d) => <button key={d} type="button" className="namelink" onClick={() => onOpen(p, d)}>{d}</button>)}
-          </p>
+          <div className="doctors">
+            <p className="doctors-label">{p.doctors.length === 1 ? 'Doctor' : `${p.doctors.length} doctors`} at this clinic</p>
+            <ul className="docs">
+              {p.doctors.map((d) => {
+                const r = p.doctorRatings?.[d]
+                return (
+                  <li key={d}>
+                    <button type="button" className="namelink" onClick={() => onOpen(p, d)}>{d}</button>
+                    {r && <span className="doc-rating"> &#9733; {r.stars.toFixed(1)} ({r.count})</span>}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         )}
         {p.address && <p className="addr">{p.address}</p>}
         {p.hours && <p className="hours">Hours: {p.hours}</p>}

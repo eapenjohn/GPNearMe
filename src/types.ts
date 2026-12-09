@@ -68,6 +68,8 @@ export interface Place extends LatLon {
   /** NHS ODS code, e.g. M83100 */
   ods: string
   doctors: string[]
+  /** Google ratings of individual doctors at this clinic, by doctor name */
+  doctorRatings?: Record<string, Rating>
   sector: Sector
   rating?: Rating | null
   googleUrl?: string
