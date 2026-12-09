@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { buildQuery, classify, dedupe, findPlaces, normalize, OVERPASS, safeName } from './osm'
+import { buildQuery, classify, dedupe, findPlaces, isExcluded, normalize, OVERPASS, safeName } from './osm'
 import { NetworkError } from './http'
-import { GP, jsonResponse, makePlace, mockFetch, ORIGIN } from '../test/fixtures'
+import { ANY, GP, jsonResponse, makePlace, mockFetch, ORIGIN } from '../test/fixtures'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -14,9 +14,33 @@ describe('classify', () => {
     expect(classify({ 'operator:type': 'private' }, 'gp')).toBe('private')
     expect(classify({ name: 'BUPA Health Centre' }, 'gp')).toBe('private')
   })
-  it('treats unlabelled GPs as likely NHS and others as unknown', () => {
+  it('treats unlabelled GP surgeries and named GPs as likely NHS', () => {
     expect(classify({ name: 'Woodley Surgery' }, 'gp')).toBe('likely-nhs')
+    expect(classify({ name: 'Dr K Patel' }, 'gp')).toBe('likely-nhs')
+    expect(classify({ name: 'Brookside Group Practice' }, 'any')).toBe('likely-nhs')
+  })
+  it('leaves anything else unknown', () => {
     expect(classify({ name: 'Smile Dental' }, 'dentist')).toBe('unknown')
+    expect(classify({ name: 'Derma Reading' }, 'gp')).toBe('unknown')
+    expect(classify({ name: 'Woodley Surgery' }, 'dentist')).toBe('unknown')
+    expect(classify({}, 'gp')).toBe('unknown')
+  })
+})
+
+describe('isExcluded', () => {
+  it('keeps physios and skin clinics out of GP searches only', () => {
+    expect(isExcluded(GP, '3 Way Physio')).toBe(true)
+    expect(isExcluded(GP, 'Derma Reading')).toBe(true)
+    expect(isExcluded(GP, 'Some Clinic', ['skin_care_clinic', 'doctor'])).toBe(true)
+    expect(isExcluded(GP, 'The Loddon Vale Practice', ['doctor'])).toBe(false)
+    expect(isExcluded(ANY, '3 Way Physio')).toBe(false)
+  })
+  it('drops excluded OpenStreetMap results', async () => {
+    mockFetch(() => jsonResponse({ elements: [
+      { type: 'node', id: 1, lat: ORIGIN.lat, lon: ORIGIN.lon, tags: { name: 'Kennet Surgery' } },
+      { type: 'node', id: 2, lat: ORIGIN.lat, lon: ORIGIN.lon, tags: { name: 'Derma Reading' } },
+    ] }))
+    expect((await findPlaces(GP, ORIGIN, 2)).map((p) => p.name)).toEqual(['Kennet Surgery'])
   })
 })
 

@@ -32,6 +32,15 @@ export interface Specialty {
   google: GoogleQuery[]
   /** What one result is called, e.g. "GP practice" */
   noun: string
+  /** Results to leave out, e.g. physios that Google files under "doctor" in a GP search */
+  exclude?: Exclusion
+}
+
+export interface Exclusion {
+  /** Google Places types */
+  types: string[]
+  /** Matched against the place name */
+  name: RegExp
 }
 
 export interface Rating {

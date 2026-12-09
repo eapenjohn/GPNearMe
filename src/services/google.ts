@@ -3,7 +3,7 @@
 // Only the fields the app shows are requested, to keep the per-search cost down.
 import type { LatLon, Origin, Place, Specialty } from '../types'
 import { distanceMi, METRES_PER_MILE } from './geo'
-import { classify } from './osm'
+import { classify, isExcluded } from './osm'
 
 export const googleKey = (): string => import.meta.env.VITE_GOOGLE_PLACES_KEY || ''
 export const hasGoogleKey = (): boolean => Boolean(googleKey())
@@ -141,6 +141,7 @@ export async function findPlacesGoogle(spec: Specialty, origin: Origin, radiusMi
   return (await Promise.all(searches)).flat()
     .filter((g) => {
       if (g.businessStatus === 'CLOSED_PERMANENTLY' || seen.has(g.id)) return false
+      if (isExcluded(spec, g.displayName?.text || '', g.types)) return false
       seen.add(g.id)
       return true
     })

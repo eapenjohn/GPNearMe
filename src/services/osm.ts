@@ -40,7 +40,7 @@ export async function findPlaces(spec: Specialty, origin: Origin, radiusMi: numb
       const r = await get(url, { method: 'POST', body, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
       if (!r.ok) continue
       const { elements = [] } = (await r.json()) as { elements?: OsmElement[] }
-      return dedupe(elements.map((el) => normalize(el, spec, origin)).filter((p): p is Place => p !== null))
+      return dedupe(elements.map((el) => normalize(el, spec, origin)).filter((p): p is Place => p !== null && !isExcluded(spec, p.name)))
     } catch (e) {
       if (e instanceof NetworkError) networkFailures++
     }
@@ -48,6 +48,15 @@ export async function findPlaces(spec: Specialty, origin: Origin, radiusMi: numb
   if (networkFailures === OVERPASS.length) throw new NetworkError()
   throw new Error('The map data service is busy. Please try again in a minute.')
 }
+
+/** True when a specialty's exclusion rules leave this place out of the results. */
+export function isExcluded(spec: Specialty, name: string, types: string[] = []): boolean {
+  const ex = spec.exclude
+  return Boolean(ex && (types.some((t) => ex.types.includes(t)) || ex.name.test(name)))
+}
+
+// Names that read as a GP surgery or a named GP. Only these are assumed to be NHS.
+const GP_NAME = /\b(surgery|practice|medical (centre|center|group)|health (centre|center))\b|^dr\.?\s/i
 
 const PRIVATE = /\b(private|bupa|spire|nuffield|hca|circle health|ramsay|kims|london clinic|harley street|top doctors|babylon|doctorcare|medicspot|optegra|specsavers|boots|vision express|mydentist|bupa dental|portman)\b/
 
@@ -58,7 +67,8 @@ export function classify(tags: OsmTags, specId: string): Sector {
   const opType = (tags['operator:type'] || '').toLowerCase()
   if (/\bnhs\b/.test(text) || /public|government/.test(opType)) return 'nhs'
   if (opType === 'private' || PRIVATE.test(text)) return 'private'
-  if (specId === 'gp') return 'likely-nhs' // almost every UK GP practice is NHS-contracted
+  // Almost every UK GP surgery is NHS-contracted, so one with no other information is "likely NHS".
+  if ((specId === 'gp' || specId === 'any') && GP_NAME.test(tags.name || '')) return 'likely-nhs'
   return 'unknown'
 }
 

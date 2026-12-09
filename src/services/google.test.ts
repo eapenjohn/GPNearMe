@@ -99,6 +99,17 @@ describe('findPlacesGoogle', () => {
     expect(f).toHaveBeenCalledTimes(ANY.google.length)
   })
 
+  it('leaves physios and skin clinics out of a GP search', async () => {
+    mockFetch(() => jsonResponse({
+      places: [
+        gPlace(),
+        gPlace({ id: 'physio', displayName: { text: '3 Way Physio' }, types: ['doctor', 'health'] }),
+        gPlace({ id: 'derma', displayName: { text: 'Skin Experts' }, types: ['skin_care_clinic', 'doctor'] }),
+      ],
+    }))
+    expect((await findPlacesGoogle(GP, ORIGIN, 2)).map((p) => p.id)).toEqual(['google/g1'])
+  })
+
   it('handles an empty response', async () => {
     mockFetch(() => jsonResponse({}))
     expect(await findPlacesGoogle(GP, ORIGIN, 2)).toEqual([])
