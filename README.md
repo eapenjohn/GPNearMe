@@ -108,8 +108,5 @@ Tests sit next to the code they cover (`*.test.ts`, `*.test.tsx`).
 
 ## Ideas for later
 
-- Official NHS listings: the NHS Service Search API (developer.api.nhs.uk) gives GP and
-  dentist data, including whether they accept new patients, but needs a free subscription
-  key and a small server-side proxy to keep the key private.
 - Review sites (Google, NHS, CQC, Doctify, iWantGreatCare, Trustpilot) have no free keyless APIs, so the details view links to each site's page: directly for Google Maps, and for nhs.uk when the listing has an NHS ODS code (`ref:GB:nhs`); otherwise via DuckDuckGo's `\` shortcut, which jumps to the top matching page on that site. Google Places API (paid key) could show live star ratings.
 - A real map: add `leaflet` + `react-leaflet` with OpenStreetMap tiles alongside the ring.
