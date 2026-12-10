@@ -171,6 +171,15 @@
 .contactbox h3 { margin: 0 }
 .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px }
 .foot p { max-width: 90ch }
+.foot-links { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 600 }
+
+.safety { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; font-size: 14px; border-left: 4px solid var(--private); background: var(--tint) }
+.details-body .safety { margin-top: 8px }
+
+.legal { max-width: 75ch; margin-inline: auto }
+.legal article h1 { margin-top: 8px }
+.legal article h2 { margin-top: 28px; font-size: 1.15rem }
+.legal article li { margin-bottom: 6px }
 
 @media (max-width: 860px) {
   .results { grid-template-columns: minmax(0, 1fr) }

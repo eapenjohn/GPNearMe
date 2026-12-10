@@ -78,6 +78,10 @@ in `src/types.ts` (`Place` is the central record every source normalizes into).
   it must be referrer-restricted. Tests force it to `''` in `vite.config.ts`.
 - Any key that must stay private cannot use a `VITE_` prefix and needs a server-side proxy, which
   the app does not have. The app uses no NHS API (dropped in #1).
+- Legal pages: `#privacy` and `#terms` (`hooks/useHashPage.ts`, `components/LegalPage.tsx`) are a
+  template for the owner to review. Update the privacy policy when adding a data source or storage.
+  `SafetyNote` (not medical advice, 999/111) shows above results and in the details panel. The font
+  is self-hosted (`@fontsource/public-sans`): add no third-party requests without updating the policy.
 
 ## Testing conventions
 
