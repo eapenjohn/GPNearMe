@@ -1,6 +1,12 @@
 // Practice listings from the Google Places API (New), Text Search. Used when
 // VITE_GOOGLE_PLACES_KEY is set; otherwise (or if Google fails) the app uses OpenStreetMap.
 // Only the fields the app shows are requested, to keep the per-search cost down.
+//
+// Storage rule (Google Maps Platform terms): Places content (names, addresses, phones, hours,
+// ratings) is held in memory for the current page only. Never write it to localStorage, IndexedDB,
+// a file or a server. Place IDs are the exception and may be kept; if favourites, alerts or a backend
+// are added, store only place IDs and fetch the details again when needed. Show the "Google Maps"
+// attribution (components/Attribution.tsx) wherever this data appears, and never show Google review text.
 import type { LatLon, Origin, Place, Specialty } from '../types'
 import { distanceMi, METRES_PER_MILE } from './geo'
 import { classify, isExcluded } from './osm'

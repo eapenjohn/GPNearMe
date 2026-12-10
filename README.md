@@ -47,6 +47,21 @@ it to your site's address in Google Cloud. Without a key the app still works: ev
 unrated. Ratings are per practice, so doctors at the same practice share a rating.
 The preview's ratings are invented sample ratings.
 
+### Data terms
+
+- **Attribution.** Wherever Google Places data is shown (the results list and the details panel),
+  the app shows "Google Maps" as Google's policy requires when there is no Google map. Where
+  OpenStreetMap data is shown or merged in, it credits "© OpenStreetMap contributors, ODbL".
+  See `src/components/Attribution.tsx`.
+- **No long-term storage of Google data.** Places content (names, addresses, phone numbers, hours,
+  ratings) stays in memory for the current page only. `localStorage` holds only the search form and
+  the theme. If favourites, alerts or a backend are added, store only Google place IDs and fetch the
+  details again when needed.
+- **No copied reviews.** The app shows no review text from Google, nhs.uk or any other site, only
+  links to them. The preview's sample reviews are invented, labelled as such, and name no real site.
+- Check the [Places API policies](https://developers.google.com/maps/documentation/places/web-service/policies)
+  and the [OpenStreetMap copyright page](https://www.openstreetmap.org/copyright) again before launch.
+
 ## Private GP prices
 
 Private results show a consultation price, always labelled with where it comes from:

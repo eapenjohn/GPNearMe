@@ -5,6 +5,7 @@ import { siteUrl } from '../../utils/results'
 import Phone from '../Phone'
 import SafetyNote from '../SafetyNote'
 import Stars from './Stars'
+import Attribution from '../Attribution'
 import { describe, portals, relatedClinics, sampleReviews } from './content'
 
 type Tab = 'overview' | 'clinics' | 'reviews'
@@ -26,7 +27,6 @@ export interface DetailsPanelProps {
 export default function DetailsPanel({ place, doctor, onClose, spec, demo, rating, price, all, radiusMi, onOpen }: DetailsPanelProps) {
   const [tab, setTab] = useState<Tab>('overview')
   const links = portals(place, doctor)
-  const linkFor = (site: string) => links.find((l) => l.name === site)?.url
   const related = relatedClinics(place, doctor, all)
   const clinics = (doctor ? related : [place, ...related]).sort((a, b) => a.distanceMi - b.distanceMi)
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -120,14 +120,12 @@ export default function DetailsPanel({ place, doctor, onClose, spec, demo, ratin
         <div className="pane" role="tabpanel" id="pane-reviews" aria-labelledby="tab-reviews">
           {demo && (
             <section className="samples">
-              <p className="sample-note">Sample reviews: invented to show the layout, not real patient feedback.</p>
+              <p className="sample-note">Sample reviews: invented to show the layout. They are not real patient feedback and come from no review site.</p>
               <ul>
                 {sampleReviews(place.id + (doctor || '')).map((r) => (
-                  <li key={r.site}>
-                    <a className="review" href={linkFor(r.site)} target="_blank" rel="noreferrer">
-                      <span className="rv-head"><strong>{r.site}</strong> <Stars n={r.stars} /> <span className="muted">{r.count} reviews</span><span className="go" aria-hidden="true">Open &#8599;</span></span>
-                      <span className="rv-text">&ldquo;{r.text}&rdquo;</span>
-                    </a>
+                  <li key={r.label} className="review">
+                    <span className="rv-head"><strong>{r.label}</strong> <Stars n={r.stars} /></span>
+                    <span className="rv-text">&ldquo;{r.text}&rdquo;</span>
                   </li>
                 ))}
               </ul>
@@ -149,6 +147,8 @@ export default function DetailsPanel({ place, doctor, onClose, spec, demo, ratin
           </section>
         </div>
       )}
+
+      <Attribution places={[place]} demo={demo} />
     </div>
   )
 }

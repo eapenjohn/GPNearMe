@@ -162,7 +162,8 @@ describe('DetailsDialog', () => {
   })
 
   it('shows the overview, clinics and reviews tabs for a practice', async () => {
-    render(<DetailsDialog {...base} price={{ amount: '£40–£95', kind: 'typical' }} open={{ place: practice }} />)
+    render(<DetailsDialog {...base} price={{ amount: '£40–£95', kind: 'typical' }} open={{ place: { ...practice, source: 'google' } }} />)
+    expect(screen.getByText('Google Maps', { selector: '.google-attribution' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Loddon Vale Practice' })).toBeInTheDocument()
     expect(screen.getByText(/3.0/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Open on Google Maps' })).toHaveAttribute('href', google.url)
@@ -194,6 +195,8 @@ describe('DetailsDialog', () => {
     expect(screen.getByRole('link', { name: /Search the web for Dr L Chivers/ })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('tab', { name: /Reviews/ }))
     expect(screen.getByText(/Sample reviews: invented/)).toBeInTheDocument()
+    expect(screen.getAllByText(/^Sample review \d$/)).toHaveLength(3)
+    expect(screen.queryByText('Google Maps', { selector: '.google-attribution' })).toBeNull()
     expect(screen.getByRole('heading', { name: 'Where real reviews live' })).toBeInTheDocument()
   })
 

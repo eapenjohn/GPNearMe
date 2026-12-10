@@ -73,12 +73,18 @@ describe('App', () => {
     expect(screen.getByText(/Adding NHS details/)).toBeInTheDocument()
     expect(screen.getByText(/Live data comes from Google Maps/)).toBeInTheDocument()
     expect(google.findPlacesGoogle).toHaveBeenCalledWith(expect.objectContaining({ id: 'gp' }), ORIGIN, 2, '')
+    expect(screen.getByText('Google Maps', { selector: '.google-attribution' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /OpenStreetMap contributors, ODbL/ })).toBeNull()
 
     resolveOsm([makePlace({ name: 'Loddon Vale Practice', lat: loddon.lat, lon: loddon.lon, ods: 'J81036', sector: 'nhs', osmUrl: 'osm/lv', doctors: ['Dr A Osm'] })])
     await waitFor(() => expect(screen.queryByText(/Adding NHS details/)).toBeNull())
     expect(screen.getByText('2 doctors at this clinic')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^NHS 1/ })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Map details' })).toHaveLength(1)
+    expect(screen.getByRole('link', { name: /OpenStreetMap contributors, ODbL/ })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright')
+    // Google terms: no Places content is persisted, only the search form and theme
+    const stored = Object.keys(localStorage).map((k) => localStorage.getItem(k)).join(' ')
+    for (const s of ['Loddon Vale', 'Berkshire Clinic', 'Chivers', loddon.address]) expect(stored).not.toContain(s)
   })
 
   it('sorts by rating, filters by sector and text, and remembers the search', async () => {
