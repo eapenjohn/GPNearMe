@@ -18,6 +18,9 @@ import NoResults from './components/NoResults'
 import MapPanel from './components/MapPanel'
 import EmptyState from './components/EmptyState'
 import Footer from './components/Footer'
+import SafetyNote from './components/SafetyNote'
+import LegalPage from './components/LegalPage'
+import { useHashPage } from './hooks/useHashPage'
 import DetailsDialog from './components/details/DetailsDialog'
 import './App.css'
 
@@ -29,6 +32,7 @@ export default function App() {
   const { ratingOf, status: ratingsStatus } = useRatings(places, { sort, demo, radius })
 
   const { theme, setTheme } = useTheme()
+  const page = useHashPage()
   const [sector, setSector] = useState<SectorFilter>('all')
   const [text, setText] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -49,6 +53,15 @@ export default function App() {
     listRef.current?.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }
   const openDetail = (place: Place, doctor?: string) => setDetail({ place, doctor })
+
+  if (page) {
+    return (
+      <div className="app">
+        <LegalPage page={page} />
+        <Footer source={source} />
+      </div>
+    )
+  }
 
   return (
     <div className="app">
@@ -89,6 +102,7 @@ export default function App() {
               count={shown.length} specLabel={spec.label} searchedWho={searchedWho} radius={radius} originLabel={origin.label}
               counts={counts} sector={sector} onSector={setSector} text={text} onText={setText} sort={sort} onSort={setSort}
             />
+            <SafetyNote />
             {sort === 'rating' && shown.length > 0 && <SortNote demo={demo} hasKey={hasGoogleKey()} source={source} status={ratingsStatus} />}
             {enriching && shown.length > 0 && <p className="sortnote">Adding NHS details from OpenStreetMap&hellip;</p>}
             {shown.length === 0 ? (

@@ -3,6 +3,7 @@ import type { DetailTarget, Place, PriceInfo, Rating, Specialty } from '../../ty
 import { priceCheckUrl, TYPICAL_PRIVATE_GP } from '../../services/pricing'
 import { siteUrl } from '../../utils/results'
 import Phone from '../Phone'
+import SafetyNote from '../SafetyNote'
 import Stars from './Stars'
 import { describe, portals, relatedClinics, sampleReviews } from './content'
 
@@ -50,6 +51,8 @@ export default function DetailsPanel({ place, doctor, onClose, spec, demo, ratin
           {doctor && <span className="muted"> &middot; rating is for the practice</span>}
         </p>
       )}
+
+      <SafetyNote />
 
       <div className="tabs" role="tablist" aria-label="Details sections">
         {TABS.map(([id, label]) => (

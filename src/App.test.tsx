@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import { NetworkError } from './services/http'
@@ -38,6 +38,20 @@ beforeEach(() => {
 afterEach(() => vi.clearAllMocks())
 
 describe('App', () => {
+  it('opens the privacy and terms pages from the footer and goes back to search', async () => {
+    location.hash = ''
+    render(<App />)
+    const go = (hash: string) => act(() => { location.hash = hash; window.dispatchEvent(new HashChangeEvent('hashchange')) })
+    expect(screen.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '#privacy')
+    go('#privacy')
+    expect(screen.getByRole('heading', { level: 1, name: 'Privacy policy' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Postcode or town')).not.toBeInTheDocument()
+    go('#terms')
+    expect(screen.getByRole('heading', { level: 1, name: 'Terms of use' })).toBeInTheDocument()
+    go('')
+    expect(screen.getByLabelText('Postcode or town')).toBeInTheDocument()
+  })
+
   it('starts with an empty state', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'Pick a type of care and a postcode' })).toBeInTheDocument()
@@ -54,6 +68,7 @@ describe('App', () => {
     expect(await screen.findByText('2 results')).toBeInTheDocument()
     expect(cardNames()).toEqual(['The Loddon Vale Practice', 'The Berkshire Clinic'])
     expect(screen.getByText('Doctor at this clinic')).toBeInTheDocument()
+    expect(screen.getByRole('note')).toHaveTextContent('This is not medical advice')
     expect(screen.getByRole('button', { name: 'Dr L Chivers' }).parentElement).toHaveTextContent('\u2605 3.0 (2)')
     expect(screen.getByText(/Adding NHS details/)).toBeInTheDocument()
     expect(screen.getByText(/Live data comes from Google Maps/)).toBeInTheDocument()
