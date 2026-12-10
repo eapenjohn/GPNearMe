@@ -71,6 +71,9 @@ in `src/types.ts` (`Place` is the central record every source normalizes into).
   "Clinics" only covers places loaded by the current search.
 - Persistence: last search (`useSavedSearch`, key `doctor-search:last`) and theme (`useTheme`,
   key `doctor-search:theme`) live in localStorage.
+  Never persist Google Places content (Google terms): only place IDs may be stored. Show
+  `components/Attribution.tsx` ("Google Maps", OSM ODbL credit) wherever listing data appears,
+  and never show review text from other sites (links only; see README "Data terms").
 
 ### Env and secrets
 

@@ -52,7 +52,8 @@ export function describe(place: Place, spec: Specialty, doctor?: string): string
   return s.join(' ')
 }
 
-// Invented sample reviews, shown only with sample data.
+// Invented sample reviews, shown only with sample data. They name no real review site: the app
+// never shows review text from Google, nhs.uk or other sites, only links to them (see portals()).
 const LINES: [number, string][] = [
   [5, 'Easy to get an appointment and the receptionist was very helpful.'],
   [4, 'Thorough and kind, though I waited 20 minutes past my slot.'],
@@ -62,16 +63,16 @@ const LINES: [number, string][] = [
   [2, 'Hard to book online and the follow-up call never came.'],
 ]
 
-export interface SampleReview { site: string; stars: number; text: string; count: number }
+export interface SampleReview { label: string; stars: number; text: string }
 
 export function sampleReviews(seedText: string): SampleReview[] {
   let s = 0
   for (const c of seedText) s = (s * 31 + c.charCodeAt(0)) >>> 0
   const pick = (n: number) => (s = (s * 1664525 + 1013904223) >>> 0) % n
   const pool = [...LINES]
-  return ['Google reviews', 'NHS website', 'Doctify'].map((site) => {
+  return [1, 2, 3].map((n) => {
     const [stars, text] = pool.splice(pick(pool.length), 1)[0]
-    return { site, stars, text, count: 8 + pick(140) }
+    return { label: `Sample review ${n}`, stars, text }
   })
 }
 

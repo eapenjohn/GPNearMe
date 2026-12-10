@@ -169,6 +169,9 @@
 .sample-tag { font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 99px; color: light-dark(#5c4300, #f3d98c); background: light-dark(#fff6dd, #332a10) }
 .contactbox { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px }
 .contactbox h3 { margin: 0 }
+.attribution { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 12px 0 0; font-size: 13px; color: var(--muted) }
+.google-attribution { font-family: Roboto, Arial, sans-serif; font-weight: 500; white-space: nowrap; color: var(--ink) }
+.details-body .attribution { margin-top: 20px }
 .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px }
 .foot p { max-width: 90ch }
 .foot-links { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 600 }

@@ -17,6 +17,7 @@ import ResultCard from './components/ResultCard'
 import NoResults from './components/NoResults'
 import MapPanel from './components/MapPanel'
 import EmptyState from './components/EmptyState'
+import Attribution from './components/Attribution'
 import Footer from './components/Footer'
 import SafetyNote from './components/SafetyNote'
 import LegalPage from './components/LegalPage'
@@ -115,6 +116,7 @@ export default function App() {
                 ))}
               </ol>
             )}
+            <Attribution places={shown} demo={demo} />
           </div>
           <MapPanel origin={origin} places={shown} radiusMi={radius} selectedId={selectedId} onSelect={selectFromMap} />
         </main>

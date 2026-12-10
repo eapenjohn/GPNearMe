@@ -34,9 +34,9 @@ describe('describe', () => {
 })
 
 describe('sampleReviews', () => {
-  it('is stable for a seed and covers three sites', () => {
+  it('is stable for a seed and names no real review site', () => {
     const r = sampleReviews('x')
-    expect(r.map((x) => x.site)).toEqual(['Google reviews', 'NHS website', 'Doctify'])
+    expect(r.map((x) => x.label)).toEqual(['Sample review 1', 'Sample review 2', 'Sample review 3'])
     expect(sampleReviews('x')).toEqual(r)
   })
 })
