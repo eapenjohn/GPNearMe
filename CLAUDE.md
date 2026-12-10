@@ -76,8 +76,8 @@ in `src/types.ts` (`Place` is the central record every source normalizes into).
 
 - `VITE_GOOGLE_PLACES_KEY` (copy `.env.example` to `.env`) is exposed to the browser by design;
   it must be referrer-restricted. Tests force it to `''` in `vite.config.ts`.
-- Any key that must stay private (e.g. the NHS Service Search API key) cannot use a `VITE_` prefix
-  and needs a server-side proxy, which the app does not have yet.
+- Any key that must stay private cannot use a `VITE_` prefix and needs a server-side proxy, which
+  the app does not have. The app uses no NHS API (dropped in #1).
 
 ## Testing conventions
 
